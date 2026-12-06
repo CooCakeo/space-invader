@@ -1,5 +1,14 @@
+import os
+import sys
+
 import pygame
 game_state = "start"
+
+
+def resource_path(relative_path):
+    """Get the absolute path to a resource, works for dev and for PyInstaller."""
+    base_path = getattr(sys, "_MEIPASS", os.path.abspath("."))
+    return os.path.join(base_path, relative_path)
 
 def create_enemies():
     enemies = []
@@ -45,10 +54,10 @@ bullet_speed = 7
 level = 1
 
 try: 
-    shoot_sound = pygame.mixer.Sound("assets/sounds/pewness.wav")
-    bgm_sound = pygame.mixer.Sound("assets/sounds/bghehe.mp3")
-    death_sound = pygame.mixer.Sound("assets/sounds/death.mp3")
-    enemy_death = pygame.mixer.Sound("assets/sounds/enemy-death.mp3")
+    shoot_sound = pygame.mixer.Sound(resource_path("assets/pewness.wav"))
+    bgm_sound = pygame.mixer.Sound(resource_path("assets/bghehe.mp3"))
+    death_sound = pygame.mixer.Sound(resource_path("assets/death.mp3"))
+    enemy_death = pygame.mixer.Sound(resource_path("assets/enemy-death.mp3"))
 except FileNotFoundError: 
     shoot_sound = None
 
@@ -61,13 +70,13 @@ player = pygame.Rect(325, 430, 100, 80)
 player_speed = 5
 running = True
 
-player_image = pygame.image.load("assets/alien_spaceship_sprite.png").convert_alpha()
+player_image = pygame.image.load(resource_path("assets/alien_spaceship_sprite.png")).convert_alpha()
 player_image = pygame.transform.scale(player_image, (100, 80))
-enemy_image = pygame.image.load("assets/enemy.png").convert_alpha()
+enemy_image = pygame.image.load(resource_path("assets/enemy.png")).convert_alpha()
 enemy_image = pygame.transform.scale(enemy_image, (50, 50))
-beam_image = pygame.image.load("assets/beam.png").convert_alpha()
+beam_image = pygame.image.load(resource_path("assets/beam.png")).convert_alpha()
 beam_image = pygame.transform.scale(beam_image, (13, 100))
-title_image = pygame.image.load("assets/titlescreen.png").convert_alpha()
+title_image = pygame.image.load(resource_path("assets/titlescreen.png")).convert_alpha()
 title_image = pygame.transform.scale(title_image, (500, 500))
 
 enemy_speed = 2 * level
